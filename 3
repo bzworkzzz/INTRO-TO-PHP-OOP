@@ -1,0 +1,82 @@
+<?php
+class Student {
+    private $name;
+    private $courses = [];
+    private $courseFee; // PHP per course
+
+    // Constructor with optional custom fee
+    public function __construct($name, $courseFee = 1450) {
+        $this->name = $name;
+        $this->courseFee = $courseFee;
+    }
+
+    // Add a course (prevent duplicates)
+    public function addCourse($course) {
+        if (!in_array($course, $this->courses)) {
+            $this->courses[] = $course;
+        } else {
+            echo "Course '$course' is already enrolled.<br>";
+        }
+    }
+
+    // Remove a course (if exists)
+    public function removeCourse($course) {
+        $key = array_search($course, $this->courses);
+        if ($key !== false) {
+            unset($this->courses[$key]);
+            $this->courses = array_values($this->courses); // reindex array
+        } else {
+            echo "Course '$course' not found.<br>";
+        }
+    }
+
+    // Check if enrolled in a specific course
+    public function isEnrolled($course) {
+        return in_array($course, $this->courses);
+    }
+
+    // Get all courses
+    public function getCourses() {
+        return $this->courses;
+    }
+
+    // Compute total enrollment fee
+    public function getTotalFee() {
+        return count($this->courses) * $this->courseFee;
+    }
+
+    // Display student info
+    public function displayInfo() {
+        echo "<strong>Student Name:</strong> " . $this->name . "<br>";
+        echo "<strong>Enrolled Courses:</strong><br>";
+        if (empty($this->courses)) {
+            echo "- None<br>";
+        } else {
+            foreach ($this->courses as $course) {
+                echo "- " . $course . "<br>";
+            }
+        }
+        echo "<strong>Total Enrollment Fee:</strong> ₱" . $this->getTotalFee() . "<br>";
+    }
+}
+
+// ----------- TEST / EXECUTION -----------
+
+$student = new Student("Jacinto Jose Guban", 1500);
+
+// Add courses
+$student->addCourse("Mathematics");
+$student->addCourse("Science");
+$student->addCourse("English");
+$student->addCourse("Mathematics"); // duplicate test
+
+// Remove one course
+$student->removeCourse("Science");
+
+// Check enrollment
+echo $student->isEnrolled("Science") ? "Enrolled in Science<br>" : "Not enrolled in Science<br>";
+echo $student->isEnrolled("English") ? "Enrolled in English<br>" : "Not enrolled in English<br>";
+
+// Show student info and total fee
+$student->displayInfo();
+?>
