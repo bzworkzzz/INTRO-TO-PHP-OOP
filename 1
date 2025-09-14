@@ -1,0 +1,69 @@
+<?php
+class Rectangle {
+    // Properties
+    private $width;
+    private $height;
+
+    // Constructor with default values and validation
+    public function __construct($width = 1, $height = 1) {
+        $this->setWidth($width);
+        $this->setHeight($height);
+    }
+
+    // Method to get area
+    public function getArea() {
+        return $this->width * $this->height;
+    }
+
+    // Method to get perimeter
+    public function getPerimeter() {
+        return 2 * ($this->width + $this->height);
+    }
+
+    // Display rectangle details
+    public function displayInfo() {
+        echo "Width: " . $this->width . "<br>";
+        echo "Height: " . $this->height . "<br>";
+        echo "Area: " . $this->getArea() . "<br>";
+        echo "Perimeter: " . $this->getPerimeter() . "<br><br>";
+    }
+
+    // Getters
+    public function getWidth() {
+        return $this->width;
+    }
+
+    public function getHeight() {
+        return $this->height;
+    }
+
+    // Setters with validation
+    public function setWidth($width) {
+        if ($width > 0) {
+            $this->width = $width;
+        } else {
+            echo "Width must be positive. Using default 1.<br>";
+            $this->width = 1;
+        }
+    }
+
+    public function setHeight($height) {
+        if ($height > 0) {
+            $this->height = $height;
+        } else {
+            echo "Height must be positive. Using default 1.<br>";
+            $this->height = 1;
+        }
+    }
+}
+
+// Example usage
+$rectangle1 = new Rectangle(); // Default 1x1
+$rectangle1->displayInfo();
+
+$rectangle2 = new Rectangle(5, 10);
+$rectangle2->displayInfo();
+
+$rectangle3 = new Rectangle(-3, 7); // Invalid width example
+$rectangle3->displayInfo();
+?>
